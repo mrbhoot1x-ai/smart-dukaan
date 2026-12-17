@@ -147,5 +147,82 @@ footer {
   Smart Dukaan © 2026 By SACHIN😎
 </footer>
 
+<script>
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+function openProducts() {
+  document.querySelector(".container").style.display = "none";
+  document.querySelector("header").style.display = "none";
+  document.querySelector("footer").style.display = "none";
+  document.getElementById("productsPage").style.display = "block";
+  displayProducts();
+}
+
+function closeProducts() {
+  document.querySelector(".container").style.display = "block";
+  document.querySelector("header").style.display = "block";
+  document.querySelector("footer").style.display = "block";
+  document.getElementById("productsPage").style.display = "none";
+}
+
+function addProduct() {
+  let name = document.getElementById("productName").value.trim();
+  let price = Number(document.getElementById("productPrice").value);
+  let unit = document.getElementById("productUnit").value;
+
+  if (!name || !Number.isFinite(price) || price <= 0) {
+    alert("Samaan ka naam aur sahi rate bharein.");
+    return;
+  }
+
+  products.push({ name, price, unit });
+  localStorage.setItem("products", JSON.stringify(products));
+
+  document.getElementById("productName").value = "";
+  document.getElementById("productPrice").value = "";
+
+  displayProducts();
+}
+
+function displayProducts() {
+  let list = document.getElementById("productList");
+  list.innerHTML = "";
+
+  products.forEach((product, index) => {
+    list.innerHTML += `
+      <div style="background:white;padding:14px;margin:10px 0;border-radius:10px;">
+        <b>${product.name}</b>
+        <p>₹${product.price} / ${product.unit}</p>
+        <button onclick="editProduct(${index})">Edit</button>
+        <button onclick="deleteProduct(${index})">Delete</button>
+      </div>
+    `;
+  });
+}
+
+function editProduct(index) {
+  let newPrice = prompt("Naya rate daalein:", products[index].price);
+  if (newPrice === null) return;
+
+  let price = Number(newPrice);
+  if (!Number.isFinite(price) || price <= 0) {
+    alert("Sahi rate daalein.");
+    return;
+  }
+
+  products[index].price = price;
+  localStorage.setItem("products", JSON.stringify(products));
+  displayProducts();
+}
+
+function deleteProduct(index) {
+  if (!confirm("Kya ye samaan hatana chahte hain?")) return;
+
+  products.splice(index, 1);
+  localStorage.setItem("products", JSON.stringify(products));
+  displayProducts();
+}
+</script>
+  
 </body>
 </html>
