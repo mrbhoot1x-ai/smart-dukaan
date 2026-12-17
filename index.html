@@ -210,6 +210,38 @@ footer {
 
 </div>
   
+<div id="voicePage" style="display:none; padding:20px; max-width:650px; margin:auto;">
+
+  <h2>🎤 Voice Calculator</h2>
+  <p>Apne samaan ka bill aasani se banayein.</p>
+
+  <button onclick="startVoice()">🎤 Bolkar Samaan Jodein</button>
+
+  <p id="voiceStatus">Microphone button dabakar boliye.</p>
+
+  <input
+    id="manualProduct"
+    type="text"
+    placeholder="Samaan ka naam"
+  >
+
+  <input
+    id="manualQuantity"
+    type="number"
+    placeholder="Quantity"
+    step="0.01"
+  >
+
+  <button onclick="addManualItem()">+ Add Item</button>
+
+  <div id="billItems"></div>
+
+  <h2 id="billTotal">Total: ₹0</h2>
+
+  <button onclick="closeVoiceCalculator()">← Back</button>
+
+</div>
+
 <footer>
   Smart Dukaan © 2026 By SACHIN😎
 </footer>
