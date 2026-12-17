@@ -321,6 +321,86 @@ function deleteProduct(index) {
   localStorage.setItem("products", JSON.stringify(products));
   displayProducts();
 }
+  
+let billItems = [];
+
+function openVoiceCalculator() {
+  document.querySelector(".container").style.display = "none";
+  document.querySelector("header").style.display = "none";
+  document.querySelector("footer").style.display = "none";
+
+  document.getElementById("productsPage").style.display = "none";
+  document.getElementById("voicePage").style.display = "block";
+
+  displayBill();
+}
+
+function closeVoiceCalculator() {
+  document.getElementById("voicePage").style.display = "none";
+  document.querySelector(".container").style.display = "block";
+  document.querySelector("header").style.display = "block";
+  document.querySelector("footer").style.display = "block";
+}
+
+function addManualItem() {
+  let name = document.getElementById("manualProduct").value.trim();
+  let quantity = Number(document.getElementById("manualQuantity").value);
+
+  if (!name || !Number.isFinite(quantity) || quantity <= 0) {
+    alert("Samaan ka naam aur quantity sahi bharein.");
+    return;
+  }
+
+  let product = products.find(
+    p => p.name.toLowerCase() === name.toLowerCase()
+  );
+
+  if (!product) {
+    alert("Ye samaan My Products mein save nahi hai.");
+    return;
+  }
+
+  billItems.push({
+    name: product.name,
+    quantity: quantity,
+    unit: product.unit,
+    price: product.price,
+    total: quantity * product.price
+  });
+
+  document.getElementById("manualProduct").value = "";
+  document.getElementById("manualQuantity").value = "";
+
+  displayBill();
+}
+
+function displayBill() {
+  let list = document.getElementById("billItems");
+  list.innerHTML = "";
+
+  let grandTotal = 0;
+
+  billItems.forEach((item, index) => {
+    grandTotal += item.total;
+
+    list.innerHTML += `
+      <div style="background:white;padding:12px;margin:10px 0;border-radius:10px;">
+        <b>${item.name}</b>
+        <p>${item.quantity} ${item.unit} × ₹${item.price} = ₹${item.total}</p>
+        <button onclick="removeBillItem(${index})">Remove</button>
+      </div>
+    `;
+  });
+
+  document.getElementById("billTotal").innerText =
+    "Total: ₹" + grandTotal.toFixed(2);
+}
+
+function removeBillItem(index) {
+  billItems.splice(index, 1);
+  displayBill();
+}
+
 </script>
   
 </body>
