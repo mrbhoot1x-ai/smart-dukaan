@@ -403,6 +403,112 @@ function removeBillItem(index) {
   displayBill();
 }
 
+function startVoice() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice support ke liye Chrome browser use karein.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.lang = "hi-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  document.getElementById("voiceStatus").innerText =
+    "🎤 सुन रहा हूँ... बोलिए";
+
+  recognition.onresult = function(event) {
+    let spokenText = event.results[0][0].transcript.toLowerCase().trim();
+
+    document.getElementById("voiceStatus").innerText =
+      "आपने कहा: " + spokenText;
+
+    const quantities = {
+      "पौने दो": 1.75,
+      "पौने तीन": 2.75,
+      "पौने चार": 3.75,
+      "पौने पांच": 4.75,
+      "सवा": 1.25,
+      "डेढ़": 1.5,
+      "डेढ": 1.5,
+      "ढाई": 2.5,
+      "ढाई": 2.5,
+      "साढ़े तीन": 3.5,
+      "साढ़े चार": 4.5,
+      "साढ़े पांच": 5.5,
+      "आधा": 0.5,
+      "आधे": 0.5,
+      "पौना": 0.75,
+      "एक": 1,
+      "दो": 2,
+      "तीन": 3,
+      "चार": 4,
+      "पांच": 5,
+      "पाँच": 5,
+      "छह": 6,
+      "सात": 7,
+      "आठ": 8,
+      "नौ": 9,
+      "दस": 10
+    };
+
+    let quantity = 1;
+    let matchedWord = "";
+
+    const sortedWords = Object.keys(quantities)
+      .sort((a, b) => b.length - a.length);
+
+    for (let word of sortedWords) {
+      if (spokenText.includes(word)) {
+        quantity = quantities[word];
+        matchedWord = word;
+        break;
+      }
+    }
+
+    let productName = spokenText
+      .replace(matchedWord, "")
+      .replace(/किलोग्राम|किलो|लीटर|लिटर|पैकेट|पीस/g, "")
+      .trim();
+
+    let cleanName = productName.replace(/\s+/g, "");
+
+    let product = products.find(p =>
+      p.name.toLowerCase().replace(/\s+/g, "").replace(/(.)\1+/g, "$1") ===
+      cleanName.replace(/(.)\1+/g, "$1")
+    );
+
+    if (!product) {
+      document.getElementById("voiceStatus").innerText =
+        "सामान नहीं मिला। My Products में नाम जाँचें।";
+      return;
+    }
+
+    billItems.push({
+      name: product.name,
+      quantity: quantity,
+      unit: product.unit,
+      price: product.price,
+      total: quantity * product.price
+    });
+
+    displayBill();
+
+    document.getElementById("voiceStatus").innerText =
+      product.name + " बिल में जुड़ गया!";
+  };
+
+  recognition.onerror = function() {
+    document.getElementById("voiceStatus").innerText =
+      "आवाज़ समझ नहीं आई। दोबारा कोशिश करें।";
+  };
+
+  recognition.start();
+  }
+  
 </script>
   
 </body>
