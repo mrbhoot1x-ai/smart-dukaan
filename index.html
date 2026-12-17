@@ -2,14 +2,150 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart Dukaan</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Dukaan</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #202b3c;
+}
+
+header {
+  background: #2457d6;
+  color: white;
+  padding: 25px 20px;
+  border-radius: 0 0 22px 22px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+}
+
+header p {
+  margin-bottom: 0;
+  color: #e0eaff;
+}
+
+.container {
+  padding: 20px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.welcome {
+  margin: 10px 0 22px;
+}
+
+.welcome h2 {
+  margin-bottom: 5px;
+}
+
+.welcome p {
+  color: #687386;
+  margin-top: 0;
+}
+
+.section-title {
+  font-size: 19px;
+  margin-bottom: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card {
+  background: white;
+  padding: 20px 14px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #0000000d;
+  min-height: 145px;
+}
+
+.card .emoji {
+  font-size: 32px;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin: 12px 0 6px;
+}
+
+.card p {
+  font-size: 12px;
+  color: #758094;
+  margin: 0;
+}
+
+footer {
+  text-align: center;
+  color: #8791a2;
+  padding: 25px 10px;
+  font-size: 13px;
+}
+</style>
 </head>
+
 <body>
 
-  <h1>Smart Dukaan</h1>
+<header>
+  <h1>🛍️ Smart Dukaan</h1>
   <p>Aapki dukaan, ab aur bhi smart!</p>
+</header>
+
+<div class="container">
+
+  <div class="welcome">
+    <h2>Namaste! 👋</h2>
+    <p>Apni dukaan ka kaam aasaan banayein.</p>
+  </div>
+
+  <h2 class="section-title">Aapke Tools</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="emoji">🎤</div>
+      <h3>Voice Calculator</h3>
+      <p>Boliye aur bill banaiye.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📒</div>
+      <h3>Udhaar Khata</h3>
+      <p>Customers ka hisaab rakhein.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📦</div>
+      <h3>My Products</h3>
+      <p>Samaan aur unke rate save karein.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🧾</div>
+      <h3>Bill History</h3>
+      <p>Purane bills dekhein.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  Smart Dukaan © 2026 By SACHIN😎
+</footer>
 
 </body>
 </html>
