@@ -266,6 +266,7 @@ function closeProducts() {
 
 function addProduct() {
   let name = document.getElementById("productName").value.trim();
+  let hindiName = document.getElementById("productHindiName").value.trim();
   let price = Number(document.getElementById("productPrice").value);
   let unit = document.getElementById("productUnit").value;
 
@@ -274,10 +275,11 @@ function addProduct() {
     return;
   }
 
-  products.push({ name, price, unit });
+  products.push({ name, hindiName, price, unit });
   localStorage.setItem("products", JSON.stringify(products));
 
   document.getElementById("productName").value = "";
+  document.getElementById("productHindiName").value = "";
   document.getElementById("productPrice").value = "";
 
   displayProducts();
@@ -291,6 +293,7 @@ function displayProducts() {
     list.innerHTML += `
       <div style="background:white;padding:14px;margin:10px 0;border-radius:10px;">
         <b>${product.name}</b>
+<p>हिंदी नाम: ${product.hindiName || "नहीं दिया गया"}</p>
         <p>₹${product.price} / ${product.unit}</p>
         <button onclick="editProduct(${index})">Edit</button>
         <button onclick="deleteProduct(${index})">Delete</button>
