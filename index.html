@@ -351,9 +351,11 @@ function addManualItem() {
     return;
   }
 
-  let product = products.find(
-    p => p.name.toLowerCase() === name.toLowerCase()
-  );
+  let cleanName = name.toLowerCase().replace(/(.)\1+/g, "$1");
+
+let product = products.find(p =>
+  p.name.toLowerCase().replace(/(.)\1+/g, "$1") === cleanName
+);
 
   if (!product) {
     alert("Ye samaan My Products mein save nahi hai.");
