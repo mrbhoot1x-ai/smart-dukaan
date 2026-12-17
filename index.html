@@ -143,6 +143,30 @@ footer {
 
 </div>
 
+<div id="productsPage" style="display:none; padding:20px; max-width:650px; margin:auto;">
+
+  <h2>📦 My Products</h2>
+  <p>Apni dukaan ka samaan aur rate save karein.</p>
+
+  <input id="productName" type="text" placeholder="Samaan ka naam">
+
+  <input id="productPrice" type="number" placeholder="Rate likhein">
+
+  <select id="productUnit">
+    <option value="kg">Kilogram (kg)</option>
+    <option value="litre">Litre</option>
+    <option value="packet">Packet</option>
+    <option value="piece">Piece</option>
+  </select>
+
+  <button onclick="addProduct()">+ Add Product</button>
+
+  <button onclick="closeProducts()">← Back</button>
+
+  <div id="productList"></div>
+
+</div>
+  
 <footer>
   Smart Dukaan © 2026 By SACHIN😎
 </footer>
